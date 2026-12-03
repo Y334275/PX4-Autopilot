@@ -226,4 +226,4 @@ typedef union {
 	} rmt_symbol_word_t;
 
 #define STOP_BIT		((rmt_symbol_word_t){0})
-#define rmt_set_symbol(ch, i, value)	(*(rmt_symbol_word_t *)(RMTMEM_BASE + (ch) * 0x48 + (i) * 0x4) = (rmt_symbol_word_t)(value))
+#define rmt_set_symbol(ch, i, value)	(*(rmt_symbol_word_t *)(RMTMEM_BASE + (ch) * 0xc0 + (i) * 0x4) = (rmt_symbol_word_t)(value))
