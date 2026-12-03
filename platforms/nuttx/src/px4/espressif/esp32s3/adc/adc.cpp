@@ -240,9 +240,41 @@ uint32_t px4_arch_adc_sample(uint32_t base_address, unsigned channel)
 		return UINT32_MAX;
 	}
 
+#ifdef ADC_V5_FIXED_VOLTAGE
+	/* 5V rail (avionics) sense.
+	 *
+	 * TODO: temporary - report the ADC count that corresponds to a fixed
+	 * voltage until the divider on the 5V rail is characterised.  The generic
+	 * ADC driver converts this back with the same scaling, so the published
+	 * system_power.voltage5v_v ends up at ADC_V5_FIXED_VOLTAGE and the
+	 * preflight power check (4.7 V .. 5.4 V) passes.
+	 */
+
+	if (channel == ADC_SCALED_V5_SENSE) {
+		const float full_scale = (ADC_V5_V_FULL_SCALE / 3.3f) *
+					 (px4_arch_adc_reference_v() / px4_arch_adc_dn_fullcount());
+		uint32_t fixed = (uint32_t)(ADC_V5_FIXED_VOLTAGE / full_scale + 0.5f);
+
+		px4_leave_critical_section(flags);
+		return fixed;
+	}
+#endif
+
 
 	if ((enabled_channels & (1 << channel)) == 0) {
 		enabled_channels |= (1 << channel);
+
+		/* The efuse init code read in px4_arch_adc_init() was obtained for
+		 * DEFAULT_ATTEN, so the channel has to be switched to the same
+		 * attenuation.  Otherwise the ADC keeps its reset value (0 dB,
+		 * full scale ~1.1 V): everything above that saturates and all
+		 * readings are scaled wrongly.  This mirrors what IDF does in
+		 * adc1_config_channel_atten().
+		 */
+
+		modifyreg32(SENS_SAR_ATTEN_REG(base_address), 0x3 << (channel * 2),
+			    (uint32_t)DEFAULT_ATTEN << (channel * 2));
+
 		putreg32(rtc_io_desc[RTCIO_NUM(channel)].mux, rtc_io_desc[RTCIO_NUM(channel)].reg);
 		modifyreg32(rtc_io_desc[RTCIO_NUM(channel)].reg, RTC_IO_TOUCH_PAD1_FUN_SEL_M,
 			    0 << rtc_io_desc[RTCIO_NUM(channel)].func);

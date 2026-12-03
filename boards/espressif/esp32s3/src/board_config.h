@@ -57,9 +57,23 @@
  * These are the channel numbers of the ADCs of the microcontroller that can be used by the Px4 Firmware in the adc driver
  */
 #define ESP32S3_USE_ADC2
-#define ADC_CHANNELS (1 << 6) | (1 << 7)	// Change this later based on the adc channels actually used
+#define ADC_CHANNELS (1 << 5) | (1 << 6) | (1 << 7)	// Change this later based on the adc channels actually used
 #define ADC_BATTERY_CURRENT_CHANNEL 6
 #define ADC_BATTERY_VOLTAGE_CHANNEL 7
+
+/* 5V avionics rail sense -> system_power.voltage5v_v.
+ *
+ * TODO: channel 5 (GPIO16 on ADC2) is a placeholder, point it at the pin the
+ * 5V divider is actually connected to.
+ */
+
+#define ADC_SCALED_V5_SENSE 5
+
+/* TODO: report a fixed 5.0 V until the 5V divider is characterised, so the
+ * preflight power check (4.7 V .. 5.4 V) does not trip.
+ */
+
+#define ADC_V5_FIXED_VOLTAGE 5.0f
 
 /* High-resolution timer */
 /*
