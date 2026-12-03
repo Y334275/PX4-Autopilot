@@ -1,0 +1,13 @@
+{
+    "board_id": 1204,
+    "magic": "PX4FWv1",
+    "description": "Firmware for the Y334275 H743 board",
+    "image": "",
+    "build_time": 0,
+    "summary": "Y334275_H743",
+    "version": "0.1",
+    "image_size": 0,
+    "image_maxsize": 1966080,
+    "git_identity": "",
+    "board_revision": 0
+}

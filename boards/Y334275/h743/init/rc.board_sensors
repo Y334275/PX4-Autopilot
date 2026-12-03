@@ -1,0 +1,17 @@
+#!/bin/sh
+#
+# Y334275 H743 board specific sensors init
+#------------------------------------------------------------------------------
+
+board_adc start
+
+# Internal SPI1 bus: 2x ICM-42688-P (CS PB10 / PE4, DRDY PE6 / PE3),
+# pin compatible IIM-42652 is probed as well (each driver checks WHO_AM_I)
+icm42688p -s -R 0 start
+iim42652 -s -R 0 start
+
+# Internal SPI2 bus: MS5607 barometer (CS PB12)
+ms5611 -s start
+
+# Internal I2C4 bus: IST8310 magnetometer
+ist8310 -I start

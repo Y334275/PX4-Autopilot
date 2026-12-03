@@ -1,0 +1,31 @@
+# Multicopter-only build.
+#
+# Disables everything that a multicopter does not need:
+#   - fixed wing and VTOL controllers (~73 kB)
+#   - airspeed selector / differential pressure handling (~11 kB)
+#   - landing target estimator
+#
+# Also leaves out the optional features that dominate the flash usage
+# on this board (re-enable them here if needed):
+#   - uXRCE-DDS / ROS 2 bridge (~68 kB)
+#   - gyro FFT notch setup (~48 kB)
+#   - IMU temperature compensation (~19 kB)
+#   - in-field bootloader updater + embedded bootloader (~41 kB)
+CONFIG_COMMON_DIFFERENTIAL_PRESSURE=n
+CONFIG_MODE_NAVIGATOR_VTOL_TAKEOFF=n
+CONFIG_MODULES_AIRSPEED_SELECTOR=n
+CONFIG_MODULES_ESC_BATTERY=n
+CONFIG_MODULES_FW_ATT_CONTROL=n
+CONFIG_MODULES_FW_AUTOTUNE_ATTITUDE_CONTROL=n
+CONFIG_MODULES_FW_LATERAL_LONGITUDINAL_CONTROL=n
+CONFIG_MODULES_FW_MODE_MANAGER=n
+CONFIG_MODULES_FW_RATE_CONTROL=n
+CONFIG_MODULES_GYRO_FFT=n
+CONFIG_MODULES_LANDING_TARGET_ESTIMATOR=n
+CONFIG_MODULES_TEMPERATURE_COMPENSATION=n
+CONFIG_MODULES_UXRCE_DDS_CLIENT=n
+CONFIG_MODULES_VTOL_ATT_CONTROL=n
+CONFIG_SYSTEMCMDS_BL_UPDATE=n
+CONFIG_SYSTEMCMDS_LED_CONTROL=n
+CONFIG_SYSTEMCMDS_MFT=n
+CONFIG_SYSTEMCMDS_TUNE_CONTROL=n
